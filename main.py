@@ -8,9 +8,18 @@ TEXT = """CANON PASSPORT - reusable formula: original animated hero recognizable
 5 FIX checklist: drift +0.1 weight; outfit re-paste anchors; voice reuse; flicker denoise/stabilize; lips shift 2 frames."""
 
 
+REQUIRED_MARKERS = ("CANON PASSPORT", "1 BUILD", "2 LOCK", "3 SOUND", "4 FINISH", "5 FIX")
+
+
+def validate_entry_text(text):
+    assert text and text.strip(), "entry text must not be empty"
+    assert 1 <= len(text) <= 1000, "entry text must be 1-1000 characters"
+    for marker in REQUIRED_MARKERS:
+        assert marker in text, "entry text missing required section: " + marker
+
+
 def main():
-    if not 1 <= len(TEXT) <= 1000:
-        raise ValueError("entry text must be 1-1000 characters")
+    validate_entry_text(TEXT)
     path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     parent = os.path.dirname(path)
     if parent:
